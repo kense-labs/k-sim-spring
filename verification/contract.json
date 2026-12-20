@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 胡克弹簧阻尼器力计算器(F=-k*(x-x0)-c*v)，校验刚度与阻尼非负并确保平衡静止态输出零力。",
+  "domain": "位置偏移、速度、弹簧刚度(-1..10)与阻尼(-1..5)共 24 组弹簧验证。",
+  "mutant": [
+    "    let force = -req.stiffness * disp - req.damping * req.vel;",
+    "    let force = -req.stiffness * disp;"
+  ]
+}

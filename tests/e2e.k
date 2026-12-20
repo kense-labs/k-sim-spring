@@ -10,5 +10,8 @@ fn main() {
     let e = sim_spring::spring_force(bad);
     assert(!e.ok && e.rc == 1);
     assert(sim_spring::spring_diagnostic(e.rc) == "negative_spring_or_damping");
+    assert(sim_spring::spring_diagnostic(0) == "ok");
+    assert(sim_spring::spring_diagnostic(1) == "negative_spring_or_damping");
+    assert(sim_spring::spring_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }

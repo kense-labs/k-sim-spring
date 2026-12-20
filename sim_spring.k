@@ -1,7 +1,7 @@
 namespace sim_spring;
 
 import std;
-import .internal.core;
+import .internal.sim_spring_core;
 
 struct SpringState {
     pos:       i64 = 10,
@@ -30,5 +30,5 @@ fn spring_force(req: SpringState&) -> SpringForce {
     }
     let disp = req.pos - req.rest_pos;
     let force = -req.stiffness * disp - req.damping * req.vel;
-    return SpringForce { ok: true, rc: 0, force: force, potential_energy: core::spring_energy(req.stiffness, disp) };
+    return SpringForce { ok: true, rc: 0, force: force, potential_energy: sim_spring_core::spring_energy(req.stiffness, disp) };
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace sim_spring_core;
 
 import std;
 

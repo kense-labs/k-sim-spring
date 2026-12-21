@@ -18,13 +18,13 @@ struct SpringForce {
     potential_energy: i64  = 0,
 }
 
-fn spring_diagnostic(rc: i64) -> const u8[:] {
+inline fn spring_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative_spring_or_damping"; }
     return "unknown_error";
 }
 
-fn spring_force(req: SpringState&) -> SpringForce {
+inline fn spring_force(req: SpringState&) -> SpringForce {
     if req.stiffness < 0 || req.damping < 0 {
         return SpringForce { ok: false, rc: 1, .. };
     }
